@@ -1,0 +1,11 @@
+# Dependency directories
+node_modules/
+npm-debug.log*
+
+# Build artifacts
+dist/
+
+# Environment files
+.env
+.env.local
+.DS_Store

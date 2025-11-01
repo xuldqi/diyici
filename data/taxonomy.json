@@ -1,0 +1,2327 @@
+{
+  "version": "2024-03-21",
+  "categories": [
+    {
+      "id": "travel",
+      "name": "出行与交通",
+      "group": "出行与交通",
+      "description": "公共交通、长途出行、交通安全等主题。",
+      "aliases": [
+        "交通",
+        "出行"
+      ],
+      "children": [
+        {
+          "id": "travel-long-distance",
+          "name": "长途与跨城出行",
+          "description": "火车、长途客运、夜间出行等。",
+          "aliases": [
+            "长途出行"
+          ]
+        },
+        {
+          "id": "travel-flight",
+          "name": "民航与机场",
+          "description": "坐飞机、机场流程、转机等。",
+          "aliases": [
+            "飞机",
+            "航班"
+          ]
+        },
+        {
+          "id": "travel-local",
+          "name": "城市内交通",
+          "description": "地铁、公交、共享出行等。",
+          "aliases": []
+        },
+        {
+          "id": "travel-abroad",
+          "name": "出国旅行与过境",
+          "description": "护照、签证、海关、国际航班等。",
+          "aliases": [
+            "出国",
+            "海外旅行"
+          ]
+        },
+        {
+          "id": "travel-driving",
+          "name": "自驾与租车",
+          "description": "驾车上路、租车手续、公路行车安全。",
+          "aliases": [
+            "自驾",
+            "租车"
+          ]
+        },
+        {
+          "id": "travel-outdoor",
+          "name": "户外与体验旅行",
+          "description": "露营、徒步、潜水等户外体验相关准备。",
+          "aliases": [
+            "露营",
+            "户外旅行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus",
+      "name": "校园生活",
+      "group": "校园生活",
+      "description": "住校、报到、课程、社团及与家庭相关的校园场景。",
+      "aliases": [
+        "学校"
+      ],
+      "children": [
+        {
+          "id": "campus-new-student",
+          "name": "新生报到与入学准备",
+          "description": "入学行前准备、报到流程、军训等。",
+          "aliases": [
+            "新生"
+          ]
+        },
+        {
+          "id": "campus-dorm",
+          "name": "住校与宿舍生活",
+          "description": "宿舍整理、室友关系、宿舍安全等。",
+          "aliases": [
+            "住宿"
+          ]
+        },
+        {
+          "id": "social-campus",
+          "name": "校园社交",
+          "description": "社团、班会、校园活动。",
+          "aliases": []
+        },
+        {
+          "id": "campus-family-visit",
+          "name": "亲友来访与接待",
+          "description": "安排亲友来学校探访的住宿、路线、预算等。",
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "name": "社交与表达",
+      "group": "社交与表达",
+      "description": "沟通、交友、线上线下活动。",
+      "aliases": [
+        "社交"
+      ],
+      "children": [
+        {
+          "id": "social-speaking",
+          "name": "演讲与表达",
+          "description": "公开演讲、主持、报告等场景。",
+          "aliases": [
+            "演讲",
+            "发言"
+          ]
+        },
+        {
+          "id": "social-volunteering",
+          "name": "志愿与公益活动",
+          "description": "参与志愿服务、公益活动的注意事项。",
+          "aliases": [
+            "志愿"
+          ]
+        },
+        {
+          "id": "social-events",
+          "name": "人生礼仪与聚会",
+          "description": "婚礼、生日、社交宴会的准备与礼仪。",
+          "aliases": [
+            "婚礼",
+            "聚会"
+          ]
+        },
+        {
+          "id": "social-personal-growth",
+          "name": "个人成长与自我管理",
+          "description": "自我提升、时间管理、习惯养成与人生规划。",
+          "aliases": [
+            "个人成长",
+            "自我提升"
+          ]
+        },
+        {
+          "id": "social-relationships",
+          "name": "亲密关系与伴侣沟通",
+          "description": "恋爱、伴侣互动、家庭成员见面与关系维护。",
+          "aliases": [
+            "恋爱关系",
+            "伴侣沟通"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "career",
+      "name": "职场与求职",
+      "group": "职场与求职",
+      "description": "求职、实习、兼职、职场规则等。",
+      "aliases": [
+        "工作"
+      ],
+      "children": [
+        {
+          "id": "career-part-time",
+          "name": "兼职与零工",
+          "description": "兼职应聘、防骗、工资结算等。",
+          "aliases": [
+            "兼职"
+          ]
+        },
+        {
+          "id": "career-interview",
+          "name": "求职面试与录用",
+          "description": "面试准备、着装、offer 跟进。",
+          "aliases": [
+            "面试"
+          ]
+        },
+        {
+          "id": "career-communication",
+          "name": "职场沟通与请假",
+          "description": "请假、汇报、商务邮件等沟通场景。",
+          "aliases": [
+            "请假",
+            "职场沟通"
+          ]
+        },
+        {
+          "id": "career-management",
+          "name": "团队管理与运营",
+          "description": "绩效评估、远程协作与团队节奏管理。",
+          "aliases": [
+            "团队管理"
+          ]
+        },
+        {
+          "id": "career-leadership",
+          "name": "领导力与目标设定",
+          "description": "OKR 制定、目标拆解与领导实践。",
+          "aliases": [
+            "领导力",
+            "目标管理"
+          ]
+        },
+        {
+          "id": "career-people-development",
+          "name": "人才发展与培训",
+          "description": "内部培训、学习项目策划与评估。",
+          "aliases": [
+            "培训",
+            "人才发展"
+          ]
+        },
+        {
+          "id": "career-negotiation",
+          "name": "商务谈判与合作",
+          "description": "商务谈判、合同条款与合作对接。",
+          "aliases": [
+            "谈判",
+            "商务合作"
+          ]
+        },
+        {
+          "id": "career-crisis",
+          "name": "危机管理与应急演练",
+          "description": "公关危机、业务连续性与应急演练。",
+          "aliases": [
+            "危机管理"
+          ]
+        },
+        {
+          "id": "career-networking",
+          "name": "行业交流与人脉拓展",
+          "description": "行业会议、社交活动与关系维护。",
+          "aliases": [
+            "人脉",
+            "行业会议"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "name": "居家与生活",
+      "group": "居家与生活",
+      "description": "个人生活技能、家庭关系、租房等。",
+      "aliases": [
+        "生活"
+      ],
+      "children": [
+        {
+          "id": "home-roommate",
+          "name": "室友与家庭关系",
+          "description": "共同生活、冲突协调等。",
+          "aliases": [
+            "室友",
+            "家庭关系"
+          ]
+        },
+        {
+          "id": "home-renting",
+          "name": "租房与搬家",
+          "description": "选房、看房、签约、搬家实务。",
+          "aliases": [
+            "租房",
+            "搬家"
+          ]
+        },
+        {
+          "id": "home-cleaning",
+          "name": "家务与清洁",
+          "description": "日常打扫、收纳整理、消毒清洁。",
+          "aliases": [
+            "打扫",
+            "清洁"
+          ]
+        },
+        {
+          "id": "home-cooking",
+          "name": "烹饪与饮食",
+          "description": "初次做饭、备餐、厨房安全等。",
+          "aliases": [
+            "做饭",
+            "烹饪"
+          ]
+        },
+        {
+          "id": "home-utilities",
+          "name": "居家账单与缴费",
+          "description": "水电燃气缴费、账单管理、缴费工具使用。",
+          "aliases": [
+            "缴费",
+            "水电煤"
+          ]
+        },
+        {
+          "id": "home-maintenance",
+          "name": "家居维护与维修",
+          "description": "基础维修、灯具更换、维修预约与安全要点。",
+          "aliases": [
+            "维修",
+            "家居维护"
+          ]
+        },
+        {
+          "id": "home-pet-care",
+          "name": "宠物与陪伴动物照护",
+          "description": "领养手续、宠物日常照护与适应准备。",
+          "aliases": [
+            "宠物",
+            "猫狗"
+          ]
+        },
+        {
+          "id": "home-parenting",
+          "name": "家庭教育与育儿协作",
+          "description": "家长会沟通、照护协作与家校合作。",
+          "aliases": [
+            "育儿",
+            "家校沟通"
+          ]
+        },
+        {
+          "id": "home-gardening",
+          "name": "家庭园艺与绿植",
+          "description": "阳台种植、家庭园艺护理与装备。",
+          "aliases": [
+            "园艺",
+            "种菜"
+          ]
+        },
+        {
+          "id": "home-smart",
+          "name": "智能家居与设备",
+          "description": "智能家居规划、设备安装与安全管理。",
+          "aliases": [
+            "智能家居",
+            "家庭自动化"
+          ]
+        },
+        {
+          "id": "home-eldercare",
+          "name": "居家养老与照护",
+          "description": "老人照护、适老化改造与资源对接。",
+          "aliases": [
+            "养老",
+            "照护"
+          ]
+        },
+        {
+          "id": "home-sustainability",
+          "name": "家庭可持续生活",
+          "description": "家庭环保、节能减碳与循环利用场景。",
+          "aliases": [
+            "环保生活",
+            "零废弃"
+          ]
+        },
+        {
+          "id": "home-family-roles",
+          "name": "家庭角色与分工",
+          "description": "伴侣协作、照护安排、家庭会议等角色分配与沟通。",
+          "aliases": [
+            "家庭分工",
+            "家庭角色"
+          ]
+        },
+        {
+          "id": "home-digital",
+          "name": "数字家庭与屏幕管理",
+          "description": "家庭网络、设备与数字使用规范。",
+          "aliases": [
+            "数字家庭",
+            "屏幕管理"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "name": "健康与安全",
+      "group": "健康与安全",
+      "description": "医疗、心理、安全与应急。",
+      "aliases": [
+        "健康"
+      ],
+      "children": [
+        {
+          "id": "health-checkup",
+          "name": "体检与医疗流程",
+          "description": "常规体检、入学体检、报销等。",
+          "aliases": [
+            "体检"
+          ]
+        },
+        {
+          "id": "health-mental",
+          "name": "心理健康与咨询",
+          "description": "心理咨询、情绪支持、自助资源。",
+          "aliases": [
+            "心理咨询",
+            "心理健康"
+          ]
+        },
+        {
+          "id": "health-donation",
+          "name": "献血与器官捐献",
+          "description": "无偿献血、造血干细胞捐献流程与注意事项。",
+          "aliases": [
+            "献血",
+            "捐献"
+          ]
+        },
+        {
+          "id": "health-fitness",
+          "name": "运动与体能",
+          "description": "健身房体验、体测、运动安全与恢复。",
+          "aliases": [
+            "健身房",
+            "健身"
+          ]
+        },
+        {
+          "id": "health-nutrition",
+          "name": "营养与饮食计划",
+          "description": "减脂饮食、营养搭配与备餐方法。",
+          "aliases": [
+            "营养",
+            "饮食计划"
+          ]
+        },
+        {
+          "id": "health-women",
+          "name": "女性专项健康",
+          "description": "女性体检、筛查与健康管理。",
+          "aliases": [
+            "女性健康"
+          ]
+        },
+        {
+          "id": "health-sexual-health",
+          "name": "性与生殖健康",
+          "description": "性教育、避孕、防护与亲密关系中的安全要点。",
+          "aliases": [
+            "性健康",
+            "生殖健康"
+          ]
+        },
+        {
+          "id": "health-sleep",
+          "name": "睡眠与作息管理",
+          "description": "睡眠监测、睡眠卫生与改善方案。",
+          "aliases": [
+            "睡眠"
+          ]
+        },
+        {
+          "id": "health-rehab",
+          "name": "康复与物理治疗",
+          "description": "物理治疗、术后复健、慢性疼痛管理。",
+          "aliases": [
+            "康复",
+            "物理治疗"
+          ]
+        },
+        {
+          "id": "health-eyecare",
+          "name": "眼部保健与手术",
+          "description": "眼部健康评估、激光矫正与干眼管理等场景。",
+          "aliases": [
+            "眼科",
+            "视力矫正"
+          ]
+        },
+        {
+          "id": "health-men",
+          "name": "男性健康管理",
+          "description": "男性专项体检、健康评估与生活方式调整。",
+          "aliases": [
+            "男性健康"
+          ]
+        },
+        {
+          "id": "health-allergy",
+          "name": "过敏与免疫管理",
+          "description": "过敏检测、脱敏治疗与环境管理。",
+          "aliases": [
+            "过敏",
+            "免疫"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "财务与公共服务",
+      "group": "财务与公共服务",
+      "description": "银行、保险、政务、公共服务等。",
+      "aliases": [
+        "财务",
+        "办事"
+      ],
+      "children": [
+        {
+          "id": "finance-campus",
+          "name": "校园金融服务",
+          "description": "校园银行卡、缴费、助学金等。",
+          "aliases": [
+            "校园财务"
+          ]
+        },
+        {
+          "id": "finance-bank",
+          "name": "银行账户与支付",
+          "description": "银行开户、支付工具、账户安全。",
+          "aliases": [
+            "银行卡",
+            "银行"
+          ]
+        },
+        {
+          "id": "finance-credit",
+          "name": "信用卡与征信",
+          "description": "信用卡申请、用卡安全、征信维护。",
+          "aliases": [
+            "信用卡"
+          ]
+        },
+        {
+          "id": "finance-budget",
+          "name": "个人预算与记账",
+          "description": "制定预算、记账工具、消费管理。",
+          "aliases": [
+            "预算",
+            "记账"
+          ]
+        },
+        {
+          "id": "finance-tax",
+          "name": "税务与申报",
+          "description": "个税申报、专项附加扣除、汇算清缴。",
+          "aliases": [
+            "报税",
+            "个税"
+          ]
+        },
+        {
+          "id": "finance-insurance",
+          "name": "保险与保障",
+          "description": "商业保险、医保报销、理赔流程。",
+          "aliases": [
+            "保险",
+            "医保"
+          ]
+        },
+        {
+          "id": "finance-investment",
+          "name": "投资与资产配置",
+          "description": "基金定投、长期投资与风险管理。",
+          "aliases": [
+            "投资",
+            "资产配置"
+          ]
+        },
+        {
+          "id": "finance-planning",
+          "name": "财务规划与盘点",
+          "description": "家庭资产盘点、预算与财务目标设定。",
+          "aliases": [
+            "财务规划"
+          ]
+        },
+        {
+          "id": "finance-forex",
+          "name": "外汇与跨境金融",
+          "description": "购汇、结汇、外币账户与政策。",
+          "aliases": [
+            "外汇"
+          ]
+        },
+        {
+          "id": "finance-estate",
+          "name": "财富传承与遗产规划",
+          "description": "遗嘱、公证、家族资产传承。",
+          "aliases": [
+            "遗产规划",
+            "财产传承"
+          ]
+        },
+        {
+          "id": "finance-mortgage",
+          "name": "住房贷款与按揭",
+          "description": "房贷申请、审批与还款管理。",
+          "aliases": [
+            "房贷",
+            "按揭"
+          ]
+        },
+        {
+          "id": "finance-social-security",
+          "name": "社保与公共保障办理",
+          "description": "社保转移、缴纳与待遇衔接等流程。",
+          "aliases": [
+            "社保",
+            "社会保障"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergency",
+      "name": "应急与求助",
+      "group": "应急与求助",
+      "description": "突发事件、急救求助、报警流程等。",
+      "aliases": [
+        "紧急情况"
+      ],
+      "children": [
+        {
+          "id": "emergency-medical",
+          "name": "医疗急救",
+          "description": "拨打急救电话、应急处理、急救包准备。",
+          "aliases": [
+            "急救"
+          ]
+        },
+        {
+          "id": "emergency-power",
+          "name": "能源中断与保障",
+          "description": "停电应急、电源备份与家庭安全。",
+          "aliases": [
+            "停电应急",
+            "能源保障"
+          ]
+        },
+        {
+          "id": "emergency-public-health",
+          "name": "公共卫生应对",
+          "description": "突发疫情、健康监测与社区协作。",
+          "aliases": [
+            "公共卫生",
+            "疫情应对"
+          ]
+        },
+        {
+          "id": "emergency-weather",
+          "name": "气象灾害与城市内涝",
+          "description": "暴雨、防洪、防内涝准备与自救。",
+          "aliases": [
+            "暴雨应对",
+            "防洪"
+          ]
+        },
+        {
+          "id": "emergency-shelter",
+          "name": "避难与临时安置",
+          "description": "避难所入住、物资管理与心理支持。",
+          "aliases": [
+            "避难所",
+            "临时安置"
+          ]
+        },
+        {
+          "id": "emergency-fire",
+          "name": "火灾与山火应对",
+          "description": "火灾预防、疏散计划与救援协作。",
+          "aliases": [
+            "火灾",
+            "山火"
+          ]
+        },
+        {
+          "id": "emergency-digital",
+          "name": "数字安全与网络应急",
+          "description": "网络攻击、数据泄露与信息系统应急处理。",
+          "aliases": [
+            "网络安全",
+            "数字应急"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civic",
+      "name": "证件与政务",
+      "group": "证件与政务",
+      "description": "身份证件、居住证、政务办理等场景。",
+      "aliases": [
+        "证件",
+        "政务"
+      ],
+      "children": [
+        {
+          "id": "civic-id",
+          "name": "身份证件办理",
+          "description": "身份证、临时身份证、护照补办等。",
+          "aliases": [
+            "身份证",
+            "临时证"
+          ]
+        },
+        {
+          "id": "civic-residence",
+          "name": "居住与居留办理",
+          "description": "居住证、登记、相关签注。",
+          "aliases": [
+            "居住证",
+            "居留"
+          ]
+        },
+        {
+          "id": "civic-library",
+          "name": "公共文化服务",
+          "description": "图书馆办证、借阅规则与公共文化设施使用。",
+          "aliases": [
+            "图书馆",
+            "文化服务"
+          ]
+        },
+        {
+          "id": "civic-community",
+          "name": "社区治理与参与",
+          "description": "社区协商、听证会与公众参与流程。",
+          "aliases": [
+            "社区治理",
+            "居民参与"
+          ]
+        },
+        {
+          "id": "civic-legal",
+          "name": "法律援助与维权",
+          "description": "法律援助、消费者投诉与纠纷处理。",
+          "aliases": [
+            "法律援助",
+            "消费者维权"
+          ]
+        },
+        {
+          "id": "civic-data",
+          "name": "数据权益与隐私",
+          "description": "个人信息申请、数据删除与隐私保护。",
+          "aliases": [
+            "数据隐私",
+            "信息权益"
+          ]
+        },
+        {
+          "id": "civic-ip",
+          "name": "知识产权与商事登记",
+          "description": "商标、版权、专利及相关登记流程。",
+          "aliases": [
+            "知识产权",
+            "商标"
+          ]
+        }
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "id": "freshman",
+      "label": "新生报到",
+      "description": "首次入学、报道、军训等相关内容。"
+    },
+    {
+      "id": "safety",
+      "label": "安全",
+      "description": "涉及安全提示、应急处理的主题。"
+    },
+    {
+      "id": "long-trip",
+      "label": "长途出行",
+      "description": "跨城或长时间的交通场景。"
+    },
+    {
+      "id": "dorm-life",
+      "label": "宿舍生活",
+      "description": "宿舍整理、室友关系、住宿经验。"
+    },
+    {
+      "id": "finance-basic",
+      "label": "基础金融",
+      "description": "基础理财、银行账户、支付相关。"
+    },
+    {
+      "id": "interview",
+      "label": "求职面试",
+      "description": "求职准备、面试技巧、offer 跟进。"
+    },
+    {
+      "id": "credit",
+      "label": "信用卡",
+      "description": "信用卡申请、用卡安全、征信维护。"
+    },
+    {
+      "id": "abroad",
+      "label": "出国旅行",
+      "description": "护照、签证、出入境过关等事项。"
+    },
+    {
+      "id": "public-speaking",
+      "label": "公开演讲",
+      "description": "演讲、主持、展示等表达场景。"
+    },
+    {
+      "id": "home-cooking",
+      "label": "家庭烹饪",
+      "description": "做饭、食材管理、厨房安全。"
+    },
+    {
+      "id": "medical-emergency",
+      "label": "医疗急救",
+      "description": "急救流程、呼叫救护车、应急包。"
+    },
+    {
+      "id": "cleaning",
+      "label": "家务清洁",
+      "description": "家庭打扫、整理与消毒。"
+    },
+    {
+      "id": "budget",
+      "label": "个人预算",
+      "description": "预算制定、记账与消费管理。"
+    },
+    {
+      "id": "tax",
+      "label": "个人所得税",
+      "description": "汇算清缴、专项扣除、个税申报。"
+    },
+    {
+      "id": "insurance",
+      "label": "商业保险",
+      "description": "购买、理赔与保障规划。"
+    },
+    {
+      "id": "mental-health",
+      "label": "心理健康",
+      "description": "心理咨询、自我关怀与情绪管理。"
+    },
+    {
+      "id": "donation",
+      "label": "无偿献血",
+      "description": "献血流程与注意事项。"
+    },
+    {
+      "id": "leave-request",
+      "label": "职场请假",
+      "description": "请假沟通、审批流程与礼仪。"
+    },
+    {
+      "id": "passport",
+      "label": "护照办理",
+      "description": "护照申请、补办与注意事项。"
+    },
+    {
+      "id": "visa",
+      "label": "签证申请",
+      "description": "旅游/留学签证材料与流程。"
+    },
+    {
+      "id": "taxi-night",
+      "label": "夜间打车",
+      "description": "夜间乘坐出租或网约车的安全要点。"
+    },
+    {
+      "id": "ride-hailing",
+      "label": "网约车出行",
+      "description": "叫车、定位与安全确认流程。"
+    },
+    {
+      "id": "shared-ebike",
+      "label": "共享骑行",
+      "description": "共享单车、电单车的租借与安全提示。"
+    },
+    {
+      "id": "driving-highway",
+      "label": "高速自驾",
+      "description": "高速公路驾驶、收费站与安全距离。"
+    },
+    {
+      "id": "car-rental",
+      "label": "租车手续",
+      "description": "租车平台、验车、保险与还车流程。"
+    },
+    {
+      "id": "coach-travel",
+      "label": "长途客车",
+      "description": "汽车客运站购票、乘车与安全事项。"
+    },
+    {
+      "id": "flight-transfer",
+      "label": "航班中转",
+      "description": "转机流程、行李托运与登机口确认。"
+    },
+    {
+      "id": "cruise",
+      "label": "邮轮出行",
+      "description": "邮轮登船、行李、海关与船上安全。"
+    },
+    {
+      "id": "bike-commute",
+      "label": "自行车通勤",
+      "description": "骑行路线规划、防护装备与停车。"
+    },
+    {
+      "id": "city-bus",
+      "label": "公交出行",
+      "description": "公交线路查询、刷卡支付与安全礼仪。"
+    },
+    {
+      "id": "high-speed-rail",
+      "label": "高铁出行",
+      "description": "高铁/动车购票、乘车流程与礼仪。"
+    },
+    {
+      "id": "night-flight",
+      "label": "夜间航班",
+      "description": "深夜航班值机、休息和安全提示。"
+    },
+    {
+      "id": "car-sharing",
+      "label": "共享汽车",
+      "description": "共享汽车租借、验车与安全驾驶。"
+    },
+    {
+      "id": "etc-card",
+      "label": "高速ETC",
+      "description": "ETC 申请、安装与使用。"
+    },
+    {
+      "id": "traffic-accident",
+      "label": "交通事故处理",
+      "description": "轻微事故拍照、报案与协议流程。"
+    },
+    {
+      "id": "temporary-id",
+      "label": "临时身份证",
+      "description": "临时身份证申请与使用注意。"
+    },
+    {
+      "id": "residence-permit",
+      "label": "居住证",
+      "description": "居住证申办、续期与权益。"
+    },
+    {
+      "id": "drivers-license",
+      "label": "驾驶证考试",
+      "description": "驾考报名、科目流程与备考。"
+    },
+    {
+      "id": "vehicle-inspection",
+      "label": "车辆年检",
+      "description": "车辆年审准备、流程与注意事项。"
+    },
+    {
+      "id": "accessible-travel",
+      "label": "无障碍出行",
+      "description": "轮椅、辅助器具使用的出行提示。"
+    },
+    {
+      "id": "dental-care",
+      "label": "口腔健康",
+      "description": "口腔检查、牙科治疗的准备与流程。"
+    },
+    {
+      "id": "vaccination",
+      "label": "疫苗接种",
+      "description": "成人与加强针的预约、接种与观察注意。"
+    },
+    {
+      "id": "fitness",
+      "label": "初次健身",
+      "description": "健身房体验、器械使用与安全守则。"
+    },
+    {
+      "id": "laundry",
+      "label": "洗衣",
+      "description": "衣物分类、洗衣机使用与晾晒技巧。"
+    },
+    {
+      "id": "grocery",
+      "label": "买菜",
+      "description": "菜市场、超市采购的准备与选择技巧。"
+    },
+    {
+      "id": "utilities",
+      "label": "水电煤缴费",
+      "description": "水电燃气账单查询、缴费与记账。"
+    },
+    {
+      "id": "home-repair",
+      "label": "家居维修",
+      "description": "简单维修、灯具更换、求助专业人员流程。"
+    },
+    {
+      "id": "volunteer",
+      "label": "志愿活动",
+      "description": "社区志愿报名、培训与服务礼仪。"
+    },
+    {
+      "id": "resume",
+      "label": "简历准备",
+      "description": "初次撰写简历的结构、内容与投递策略。"
+    },
+    {
+      "id": "remote-work",
+      "label": "远程办公",
+      "description": "居家办公的流程、工具与沟通规范。"
+    },
+    {
+      "id": "wedding-etiquette",
+      "label": "婚礼礼仪",
+      "description": "作为宾客参加婚礼的准备、礼金与礼仪。"
+    },
+    {
+      "id": "party-planning",
+      "label": "聚会筹划",
+      "description": "生日聚会、朋友局的策划流程与注意事项。"
+    },
+    {
+      "id": "library-service",
+      "label": "图书馆服务",
+      "description": "办证、借阅规则与公共资源利用。"
+    },
+    {
+      "id": "pet-care",
+      "label": "宠物照护",
+      "description": "宠物领养、日常照护与适应准备。"
+    },
+    {
+      "id": "physical-exam",
+      "label": "全面体检",
+      "description": "首次安排全身体检的准备、流程与报告解读。"
+    },
+    {
+      "id": "medical-reimbursement",
+      "label": "医保报销",
+      "description": "医保报销材料、流程与到账跟进。"
+    },
+    {
+      "id": "mental-hotline",
+      "label": "心理援助热线",
+      "description": "拨打心理热线前的准备、流程与安全注意。"
+    },
+    {
+      "id": "yoga-class",
+      "label": "瑜伽体验",
+      "description": "第一次参加瑜伽课的选课、装备与课堂礼仪。"
+    },
+    {
+      "id": "family-budget",
+      "label": "家庭理财会",
+      "description": "家庭成员共同制定预算与目标的会议流程。"
+    },
+    {
+      "id": "home-inventory",
+      "label": "家庭物资盘点",
+      "description": "家庭物资清点、分类与补货计划制定。"
+    },
+    {
+      "id": "room-decor",
+      "label": "卧室布置",
+      "description": "卧室软装规划、采购和动线优化。"
+    },
+    {
+      "id": "parent-meeting",
+      "label": "家长会接待",
+      "description": "校园家长会的流程安排与会务分工。"
+    },
+    {
+      "id": "graduation-ceremony",
+      "label": "毕业典礼",
+      "description": "毕业典礼的筹备、礼仪与现场协调。"
+    },
+    {
+      "id": "community-meeting",
+      "label": "社区居民会议",
+      "description": "社区会议议题准备、发言与会后跟进。"
+    },
+    {
+      "id": "salary-negotiation",
+      "label": "薪资谈判",
+      "description": "首次谈薪的市场调研、话术与策略。"
+    },
+    {
+      "id": "project-kickoff",
+      "label": "项目启动会",
+      "description": "主持 Kick-off 会议的流程、角色与风险提示。"
+    },
+    {
+      "id": "credit-report",
+      "label": "征信查询",
+      "description": "查询与解读个人信用报告的注意事项。"
+    },
+    {
+      "id": "child-vaccine",
+      "label": "儿童疫苗",
+      "description": "首次带孩子接种疫苗的准备、流程与护理。"
+    },
+    {
+      "id": "pension-enrollment",
+      "label": "养老保险缴费",
+      "description": "首次缴纳社会养老保险的参保渠道与档次选择。"
+    },
+    {
+      "id": "dorm-safety",
+      "label": "宿舍安全",
+      "description": "宿舍消防演练、应急疏散等安全事项。"
+    },
+    {
+      "id": "fire-drill",
+      "label": "消防演练",
+      "description": "消防演练的流程、注意事项与应急动作。"
+    },
+    {
+      "id": "orientation-week",
+      "label": "入学周",
+      "description": "新生入学周的报到、课程与资源探索。"
+    },
+    {
+      "id": "campus-explore",
+      "label": "校园探索",
+      "description": "熟悉校园路线、设施与资源。"
+    },
+    {
+      "id": "contract-review",
+      "label": "合同审阅",
+      "description": "签署兼职位合同或劳务协议时的重点审阅事项。"
+    },
+    {
+      "id": "labor-rights",
+      "label": "劳动权益",
+      "description": "劳动用工、兼职维权的相关要点。"
+    },
+    {
+      "id": "student-loan",
+      "label": "助学贷款",
+      "description": "申请助学贷款的材料、流程与注意事项。"
+    },
+    {
+      "id": "tax-deduction",
+      "label": "专项附加扣除",
+      "description": "专项附加扣除的条件、资料与申报流程。"
+    },
+    {
+      "id": "library-event",
+      "label": "图书馆活动",
+      "description": "参与图书馆讲座、工作坊等公共文化活动。"
+    },
+    {
+      "id": "rental-registration",
+      "label": "租房备案",
+      "description": "租赁合同备案与居住登记的办理流程。"
+    },
+    {
+      "id": "first-aid-kit",
+      "label": "急救包",
+      "description": "家庭急救包的配置、使用与维护。"
+    },
+    {
+      "id": "community-donation",
+      "label": "社区募捐",
+      "description": "社区公益募捐的筹备、执行与公示。"
+    },
+    {
+      "id": "pet-medical",
+      "label": "宠物就诊",
+      "description": "带宠物前往医院看诊的准备、流程与护理。"
+    },
+    {
+      "id": "urban-camping",
+      "label": "城市露营",
+      "description": "城市营地选择、装备准备与安全守则。"
+    },
+    {
+      "id": "national-park-hike",
+      "label": "国家公园徒步",
+      "description": "规划徒步路线、补给与安全预案。"
+    },
+    {
+      "id": "skiing",
+      "label": "滑雪体验",
+      "description": "滑雪入门、装备租赁与安全礼仪。"
+    },
+    {
+      "id": "scuba-diving",
+      "label": "潜水考证",
+      "description": "潜水课程、体检与实操注意事项。"
+    },
+    {
+      "id": "rv-trip",
+      "label": "房车旅行",
+      "description": "房车租赁、营地泊车与补给规划。"
+    },
+    {
+      "id": "nutrition-plan",
+      "label": "营养计划",
+      "description": "热量管理、备餐与营养平衡。"
+    },
+    {
+      "id": "breast-screening",
+      "label": "乳腺筛查",
+      "description": "乳腺筛查预约、检查与报告解读。"
+    },
+    {
+      "id": "marathon",
+      "label": "马拉松赛事",
+      "description": "报名、训练计划与赛事补给。"
+    },
+    {
+      "id": "sleep-study",
+      "label": "睡眠监测",
+      "description": "睡眠监测准备、流程与报告使用。"
+    },
+    {
+      "id": "physiotherapy",
+      "label": "物理治疗",
+      "description": "康复评估、功能训练与家庭练习。"
+    },
+    {
+      "id": "fund-sip",
+      "label": "基金定投",
+      "description": "定投计划、扣款管理与风险复盘。"
+    },
+    {
+      "id": "asset-review",
+      "label": "资产盘点",
+      "description": "家庭资产、负债与净值分析。"
+    },
+    {
+      "id": "forex",
+      "label": "外汇购汇",
+      "description": "购汇预约、额度管理与携带安全。"
+    },
+    {
+      "id": "credit-dispute",
+      "label": "征信异议",
+      "description": "征信错误申诉、材料准备与跟进。"
+    },
+    {
+      "id": "estate-planning",
+      "label": "遗嘱规划",
+      "description": "遗嘱撰写、公证与保管。"
+    },
+    {
+      "id": "parent-teacher",
+      "label": "家长会",
+      "description": "家长会准备、沟通技巧与行动计划。"
+    },
+    {
+      "id": "babysitter",
+      "label": "临时保姆",
+      "description": "保姆筛选、试工与协议注意事项。"
+    },
+    {
+      "id": "balcony-garden",
+      "label": "阳台种菜",
+      "description": "阳台园艺布局、养护与防虫。"
+    },
+    {
+      "id": "smart-home",
+      "label": "智能家居",
+      "description": "智能设备搭建、网络安全与自动化。"
+    },
+    {
+      "id": "eldercare",
+      "label": "居家养老",
+      "description": "居家照护、资源对接与适老化改造。"
+    },
+    {
+      "id": "performance-review",
+      "label": "绩效评估",
+      "description": "团队绩效准备、面谈与跟进。"
+    },
+    {
+      "id": "okr",
+      "label": "OKR 管理",
+      "description": "OKR 制定、对齐与复盘节奏。"
+    },
+    {
+      "id": "internal-training",
+      "label": "内部培训",
+      "description": "培训需求分析、课程执行与评估。"
+    },
+    {
+      "id": "remote-team",
+      "label": "远程团队管理",
+      "description": "远程协作节奏、沟通与文化建设。"
+    },
+    {
+      "id": "business-negotiation",
+      "label": "商务谈判",
+      "description": "谈判筹备、让步策略与纪要跟进。"
+    },
+    {
+      "id": "community-dialogue",
+      "label": "社区协商",
+      "description": "社区议事、居民提案与执行跟进。"
+    },
+    {
+      "id": "legal-aid",
+      "label": "法律援助",
+      "description": "法律援助申请、律师沟通与案件跟进。"
+    },
+    {
+      "id": "consumer-rights",
+      "label": "消费者维权",
+      "description": "消费者投诉渠道、证据与处理时限。"
+    },
+    {
+      "id": "public-hearing",
+      "label": "公共听证",
+      "description": "听证报名、陈述准备与反馈。"
+    },
+    {
+      "id": "data-privacy",
+      "label": "数据隐私",
+      "description": "个人信息删除、数据导出与维权。"
+    },
+    {
+      "id": "power-outage",
+      "label": "长时停电",
+      "description": "家庭停电应急、物资与安全注意。"
+    },
+    {
+      "id": "public-health-emergency",
+      "label": "公共卫生事件",
+      "description": "突发疫情物资、健康监测与心理支持。"
+    },
+    {
+      "id": "urban-flood",
+      "label": "城市内涝",
+      "description": "暴雨防护、排水与避险路线。"
+    },
+    {
+      "id": "emergency-shelter",
+      "label": "应急避难所",
+      "description": "避难所入住、秩序与物资管理。"
+    },
+    {
+      "id": "music-festival",
+      "label": "音乐节体验",
+      "description": "音乐节票务、随身物品与安全。"
+    },
+    {
+      "id": "desert-hike",
+      "label": "沙漠徒步",
+      "description": "在沙漠环境中徒步穿越的准备与安全提示。"
+    },
+    {
+      "id": "sailing",
+      "label": "帆船体验",
+      "description": "基础帆船课程、装备与安全演练。"
+    },
+    {
+      "id": "whitewater-rafting",
+      "label": "激流漂流",
+      "description": "激流漂流的装备、口令与安全注意。"
+    },
+    {
+      "id": "horseback",
+      "label": "骑马穿越",
+      "description": "山地骑马体验的礼仪与控马技巧。"
+    },
+    {
+      "id": "aurora-trip",
+      "label": "极光旅行",
+      "description": "高纬地区追逐极光的行程与装备。"
+    },
+    {
+      "id": "lasik",
+      "label": "近视手术评估",
+      "description": "激光近视手术的术前检查与风险沟通。"
+    },
+    {
+      "id": "male-health",
+      "label": "男性健康",
+      "description": "男性专项体检与健康管理。"
+    },
+    {
+      "id": "allergy-test",
+      "label": "过敏检测",
+      "description": "过敏专科就诊与脱敏治疗流程。"
+    },
+    {
+      "id": "prenatal-class",
+      "label": "孕期课堂",
+      "description": "孕期教育课程的内容与家庭协作。"
+    },
+    {
+      "id": "nutrition-coaching",
+      "label": "营养咨询",
+      "description": "营养师一对一指导与饮食计划制定。"
+    },
+    {
+      "id": "mortgage",
+      "label": "房贷办理",
+      "description": "住房按揭贷款的申请、审核与放款流程。"
+    },
+    {
+      "id": "equity-crowdfunding",
+      "label": "股权众筹",
+      "description": "众筹投资的尽调与风险控制。"
+    },
+    {
+      "id": "insurance-claim",
+      "label": "保险理赔",
+      "description": "商业保险理赔材料与流程。"
+    },
+    {
+      "id": "social-security",
+      "label": "社保转移",
+      "description": "社保关系转移与衔接办理。"
+    },
+    {
+      "id": "cross-border-payment",
+      "label": "跨境汇款",
+      "description": "个人跨境汇款的购汇与到账流程。"
+    },
+    {
+      "id": "baby-sleep",
+      "label": "宝宝睡眠训练",
+      "description": "婴儿睡眠训练计划与家庭协作。"
+    },
+    {
+      "id": "home-compost",
+      "label": "厨余堆肥",
+      "description": "家庭堆肥的设备选择与维护方法。"
+    },
+    {
+      "id": "screen-contract",
+      "label": "屏幕使用公约",
+      "description": "制定家庭屏幕时间规则与执行机制。"
+    },
+    {
+      "id": "pet-grooming",
+      "label": "宠物美容",
+      "description": "宠物美容门店选择与护理技巧。"
+    },
+    {
+      "id": "energy-audit",
+      "label": "家庭能耗体检",
+      "description": "家庭能耗评估与节能改造。"
+    },
+    {
+      "id": "design-thinking",
+      "label": "设计思维",
+      "description": "设计思维工作坊的流程与工具。"
+    },
+    {
+      "id": "agile-retro",
+      "label": "敏捷回顾",
+      "description": "敏捷迭代回顾会议的引导与行动跟踪。"
+    },
+    {
+      "id": "product-launch",
+      "label": "产品发布",
+      "description": "产品发布计划的筹备、执行与复盘。"
+    },
+    {
+      "id": "pr-crisis",
+      "label": "公关危机演练",
+      "description": "公关危机应急演练与复盘。"
+    },
+    {
+      "id": "industry-conference",
+      "label": "行业大会",
+      "description": "行业会议的参会策略与人脉维护。"
+    },
+    {
+      "id": "personal-brand",
+      "label": "个人品牌作品集",
+      "description": "个人品牌作品集的搭建与更新。"
+    },
+    {
+      "id": "business-license",
+      "label": "营业执照办理",
+      "description": "个体工商户营业执照的申请流程。"
+    },
+    {
+      "id": "trademark",
+      "label": "商标注册",
+      "description": "商标检索、分类与申请。"
+    },
+    {
+      "id": "participatory-budgeting",
+      "label": "参与式预算",
+      "description": "社区参与式预算的评估与投票。"
+    },
+    {
+      "id": "open-data",
+      "label": "开放数据申请",
+      "description": "政府开放数据的申请与合规使用。"
+    },
+    {
+      "id": "wildfire",
+      "label": "山火疏散",
+      "description": "山火疏散预案与家庭防护。"
+    },
+    {
+      "id": "extreme-heat",
+      "label": "极端高温应对",
+      "description": "高温天气的家庭降温与健康管理。"
+    },
+    {
+      "id": "ransomware",
+      "label": "勒索软件演练",
+      "description": "勒索软件应急演练与备份恢复。"
+    },
+    {
+      "id": "coming-out-prep",
+      "label": "出柜准备",
+      "description": "规划向家人或重要关系出柜时的安全与沟通策略。"
+    },
+    {
+      "id": "premarital-agreement",
+      "label": "婚前协议",
+      "description": "婚前财产、债务与照护责任的协商与书面约定。"
+    },
+    {
+      "id": "relationship-finance",
+      "label": "伴侣财务",
+      "description": "伴侣之间的财务透明、记账与预算协作。"
+    },
+    {
+      "id": "proposal-planning",
+      "label": "求婚策划",
+      "description": "设计求婚仪式、场景与见证方式的实务。"
+    },
+    {
+      "id": "family-planning",
+      "label": "生育计划",
+      "description": "评估生育时机、健康风险与资源支援的准备。"
+    },
+    {
+      "id": "partner-communication",
+      "label": "伴侣沟通",
+      "description": "亲密关系中的沟通技巧、界限设定与复盘机制。"
+    },
+    {
+      "id": "unplanned-pregnancy",
+      "label": "意外怀孕",
+      "description": "意外怀孕后的医疗选择、法律信息与情绪支援。"
+    },
+    {
+      "id": "couples-therapy",
+      "label": "伴侣治疗",
+      "description": "伴侣共同参与心理咨询的准备、执行与跟进。"
+    },
+    {
+      "id": "open-relationship",
+      "label": "开放式关系",
+      "description": "探索开放关系时的规则、风险评估与安全协议。"
+    },
+    {
+      "id": "postpartum-dialogue",
+      "label": "产后沟通",
+      "description": "产后身体、情绪与亲密需求的沟通与协作。"
+    },
+    {
+      "id": "crisis-support",
+      "label": "心理危机支持",
+      "description": "识别心理危机并连接专业援助的流程与资源。"
+    },
+    {
+      "id": "sexual-wellness",
+      "label": "情趣用品",
+      "description": "情趣用品的选购、安全使用与保养。"
+    },
+    {
+      "id": "lgbtq-community",
+      "label": "性少数社群",
+      "description": "连接 LGBTQ+ 社群活动、互助网络与资源。"
+    },
+    {
+      "id": "safe-sex",
+      "label": "安全性行为",
+      "description": "安全性行为的同意确认、避孕与健康防护要点。"
+    },
+    {
+      "id": "solo-backpacking",
+      "label": "独自旅行",
+      "description": "独自出行的行程规划、安全与装备准备。"
+    },
+    {
+      "id": "route-design",
+      "label": "路线规划",
+      "description": "根据目的地与交通设计旅行或项目路线的技巧。"
+    },
+    {
+      "id": "safety-plan",
+      "label": "安全预案",
+      "description": "预判风险并准备应急联系人、备用方案。"
+    },
+    {
+      "id": "gap-year-planning",
+      "label": "间隔年规划",
+      "description": "设定间隔年目标、预算与阶段任务。"
+    },
+    {
+      "id": "self-discovery",
+      "label": "自我探索",
+      "description": "自我认知、情绪与价值观梳理相关实践。"
+    },
+    {
+      "id": "budget-schedule",
+      "label": "预算计划",
+      "description": "制定阶段性预算与现金流安排的方法。"
+    },
+    {
+      "id": "career-switch",
+      "label": "职业转轨",
+      "description": "跨领域或行业转型的准备与落地。"
+    },
+    {
+      "id": "skill-assessment",
+      "label": "技能评估",
+      "description": "识别技能差距与能力矩阵的工具。"
+    },
+    {
+      "id": "action-roadmap",
+      "label": "行动计划",
+      "description": "拆解目标、安排里程碑与执行步骤。"
+    },
+    {
+      "id": "personal-okr",
+      "label": "个人OKR",
+      "description": "个人目标与关键结果的设定与跟进。"
+    },
+    {
+      "id": "goal-management",
+      "label": "目标管理",
+      "description": "长期/短期目标的拆解、跟踪与复盘。"
+    },
+    {
+      "id": "self-retro",
+      "label": "自我复盘",
+      "description": "个人复盘、复查与持续改进的方法。"
+    },
+    {
+      "id": "self-learning",
+      "label": "自主学习",
+      "description": "自学规划、资源整合与练习机制。"
+    },
+    {
+      "id": "skill-upgrade",
+      "label": "技能提升",
+      "description": "针对技能深耕与提升的策略。"
+    },
+    {
+      "id": "study-plan",
+      "label": "学习计划",
+      "description": "学习节奏安排与打卡工具。"
+    },
+    {
+      "id": "personal-website",
+      "label": "个人网站",
+      "description": "个人主页或作品集网站的搭建与维护。"
+    },
+    {
+      "id": "portfolio",
+      "label": "作品集",
+      "description": "整理案例与成果展示的要点。"
+    },
+    {
+      "id": "domain-setup",
+      "label": "域名配置",
+      "description": "域名注册、解析与安全维护。"
+    },
+    {
+      "id": "digital-product",
+      "label": "数字产品",
+      "description": "电子书、模板等数字化产品的设计与运营。"
+    },
+    {
+      "id": "preorder-validation",
+      "label": "预售验证",
+      "description": "用预售方式验证市场需求。"
+    },
+    {
+      "id": "user-feedback",
+      "label": "用户反馈",
+      "description": "收集并应用用户反馈迭代产品。"
+    },
+    {
+      "id": "value-clarity",
+      "label": "价值澄清",
+      "description": "梳理个人价值观与决策准则。"
+    },
+    {
+      "id": "emotion-journal",
+      "label": "情绪记录",
+      "description": "书写与追踪情绪状态的工具。"
+    },
+    {
+      "id": "vision-board",
+      "label": "愿景板",
+      "description": "通过视觉化呈现目标与愿望的方法。"
+    },
+    {
+      "id": "annual-planning",
+      "label": "年度规划",
+      "description": "年度目标设定与拆解。"
+    },
+    {
+      "id": "visualization",
+      "label": "视觉化",
+      "description": "利用视觉工具呈现信息与目标。"
+    },
+    {
+      "id": "career-sabbatical",
+      "label": "职业长假",
+      "description": "计划和执行职业长假或带薪休假的要点。"
+    },
+    {
+      "id": "cashflow",
+      "label": "现金流",
+      "description": "管理收入、支出与应急金的策略。"
+    },
+    {
+      "id": "mentor-match",
+      "label": "导师匹配",
+      "description": "寻找并维护导师关系的技巧。"
+    },
+    {
+      "id": "communication-prep",
+      "label": "沟通准备",
+      "description": "高质量对话前的准备与提纲。"
+    },
+    {
+      "id": "micro-charity",
+      "label": "社区微公益",
+      "description": "面向社区的小型公益行动。"
+    },
+    {
+      "id": "resource-link",
+      "label": "资源链接",
+      "description": "链接外部资源与合作伙伴的方式。"
+    },
+    {
+      "id": "reading-marathon",
+      "label": "阅读马拉松",
+      "description": "设定集中阅读目标与打卡活动。"
+    },
+    {
+      "id": "knowledge-output",
+      "label": "知识输出",
+      "description": "将阅读或学习成果转化为可分享内容。"
+    },
+    {
+      "id": "mini-documentary",
+      "label": "纪录片拍摄",
+      "description": "微纪录片的策划、拍摄与制作。"
+    },
+    {
+      "id": "script-planning",
+      "label": "脚本策划",
+      "description": "规划脚本、分镜与访谈提纲。"
+    },
+    {
+      "id": "editing-packaging",
+      "label": "剪辑包装",
+      "description": "后期剪辑、配乐与包装设计。"
+    },
+    {
+      "id": "financial-independence",
+      "label": "财务自由计划",
+      "description": "规划被动收入与长期资产目标。"
+    },
+    {
+      "id": "long-term-goal",
+      "label": "长期目标",
+      "description": "设定多年期目标与策略路径。"
+    },
+    {
+      "id": "home-office",
+      "label": "家庭办公",
+      "description": "打造高效率与舒适兼具的家庭办公空间。"
+    },
+    {
+      "id": "ergonomics",
+      "label": "人体工学",
+      "description": "关注坐姿、桌椅与设备的人体工学配置。"
+    },
+    {
+      "id": "ambience-design",
+      "label": "氛围营造",
+      "description": "通过灯光、声学与软装营造空间氛围。"
+    },
+    {
+      "id": "knowledge-management",
+      "label": "知识管理",
+      "description": "收集、整理与输出个人知识体系的方法。"
+    },
+    {
+      "id": "digital-tools",
+      "label": "数字工具",
+      "description": "使用软件与应用提升效率与协作。"
+    },
+    {
+      "id": "personal-retro",
+      "label": "复盘",
+      "description": "定期回顾与总结经验的实践。"
+    },
+    {
+      "id": "newsletter",
+      "label": "电子报",
+      "description": "制作与发送电子报/Newsletter 的经验。"
+    },
+    {
+      "id": "content-planning",
+      "label": "内容策划",
+      "description": "规划选题、信息架构与内容节奏。"
+    },
+    {
+      "id": "email-marketing",
+      "label": "邮件营销",
+      "description": "邮件订阅、转化与数据分析技巧。"
+    },
+    {
+      "id": "online-workshop",
+      "label": "线上工作坊",
+      "description": "策划与执行线上互动式课程活动。"
+    },
+    {
+      "id": "interaction-design",
+      "label": "互动设计",
+      "description": "设计互动环节与参与者体验。"
+    },
+    {
+      "id": "tech-rehearsal",
+      "label": "技术演练",
+      "description": "直播/线上活动的技术测试与排练。"
+    },
+    {
+      "id": "crowdfunding",
+      "label": "众筹策划",
+      "description": "规划众筹项目、回报与运营策略。"
+    },
+    {
+      "id": "storycraft",
+      "label": "故事讲述",
+      "description": "运用叙事结构传达信息与情感。"
+    },
+    {
+      "id": "reward-design",
+      "label": "权益设计",
+      "description": "设计众筹/会员等权益方案与履约流程。"
+    },
+    {
+      "id": "capsule-wardrobe",
+      "label": "胶囊衣橱",
+      "description": "通过精简衣物打造高复用穿搭体系。"
+    },
+    {
+      "id": "eco-habit",
+      "label": "环保实践",
+      "description": "倡导低碳生活与环保行动。"
+    },
+    {
+      "id": "habit-building",
+      "label": "习惯养成",
+      "description": "建立与巩固新生活习惯的策略。"
+    },
+    {
+      "id": "carbon-footprint",
+      "label": "碳足迹",
+      "description": "测算与管理个人或家庭的碳排放。"
+    },
+    {
+      "id": "data-analytics",
+      "label": "数据分析",
+      "description": "整理和解读数据以辅助决策。"
+    },
+    {
+      "id": "emission-reduction",
+      "label": "减排计划",
+      "description": "制定并执行碳排放减量方案。"
+    },
+    {
+      "id": "photo-exhibition",
+      "label": "摄影展",
+      "description": "筹办摄影展览与作品展示。"
+    },
+    {
+      "id": "curation",
+      "label": "策展",
+      "description": "策划展览或活动的流程与方法。"
+    },
+    {
+      "id": "venue-negotiation",
+      "label": "场地谈判",
+      "description": "与场地方沟通档期、费用与条件。"
+    },
+    {
+      "id": "indie-game",
+      "label": "独立游戏",
+      "description": "小型团队或个人开发游戏的实践。"
+    },
+    {
+      "id": "prototype",
+      "label": "原型开发",
+      "description": "构建产品或项目的初始原型。"
+    },
+    {
+      "id": "playtest",
+      "label": "玩法测试",
+      "description": "组织玩家测试并改进体验。"
+    },
+    {
+      "id": "original-music",
+      "label": "原创音乐",
+      "description": "创作并制作原创音乐作品。"
+    },
+    {
+      "id": "music-production",
+      "label": "录音制作",
+      "description": "录音、混音、母带等音乐制作流程。"
+    },
+    {
+      "id": "copyright-registration",
+      "label": "版权登记",
+      "description": "作品版权登记与法律保护。"
+    },
+    {
+      "id": "triathlon",
+      "label": "铁人三项",
+      "description": "铁人三项赛事的训练与准备。"
+    },
+    {
+      "id": "fitness-training",
+      "label": "体能训练",
+      "description": "针对体能提升的训练方案。"
+    },
+    {
+      "id": "race-prep",
+      "label": "赛事准备",
+      "description": "参赛前的计划、装备与策略。"
+    },
+    {
+      "id": "silent-retreat",
+      "label": "静修",
+      "description": "参加静修或冥想营的经验。"
+    },
+    {
+      "id": "meditation",
+      "label": "冥想",
+      "description": "通过冥想调节身心。"
+    },
+    {
+      "id": "psychological-care",
+      "label": "心理照护",
+      "description": "关注心理健康与支持资源。"
+    },
+    {
+      "id": "digital-detox",
+      "label": "数字断联",
+      "description": "主动减少数字设备使用的实践。"
+    },
+    {
+      "id": "routine-management",
+      "label": "作息管理",
+      "description": "规划作息与时间分配。"
+    },
+    {
+      "id": "life-experiment",
+      "label": "生活实验",
+      "description": "以实验方式尝试新生活方式。"
+    },
+    {
+      "id": "side-project",
+      "label": "副业项目",
+      "description": "主业之外的个人项目运营。"
+    },
+    {
+      "id": "sprint-planning",
+      "label": "冲刺计划",
+      "description": "限定周期内的集中执行。"
+    },
+    {
+      "id": "kanban",
+      "label": "看板管理",
+      "description": "使用看板进行任务可视化管理。"
+    },
+    {
+      "id": "longform-writing",
+      "label": "长篇写作",
+      "description": "长篇作品的规划与写作。"
+    },
+    {
+      "id": "output-tracking",
+      "label": "产出打卡",
+      "description": "进行写作/创作打卡与监督。"
+    },
+    {
+      "id": "plot-design",
+      "label": "情节设计",
+      "description": "剧情与结构的策划。"
+    },
+    {
+      "id": "furniture-upcycle",
+      "label": "家具翻新",
+      "description": "旧家具的改造与再利用。"
+    },
+    {
+      "id": "diy-craft",
+      "label": "手作DIY",
+      "description": "动手制作与改造物品。"
+    },
+    {
+      "id": "popup-market",
+      "label": "快闪摊位",
+      "description": "短期市集或快闪店运营。"
+    },
+    {
+      "id": "booth-ops",
+      "label": "摊主运营",
+      "description": "摊位日常运营与服务。"
+    },
+    {
+      "id": "onsite-sales",
+      "label": "现场销售",
+      "description": "线下现场的产品销售技巧。"
+    },
+    {
+      "id": "annual-review",
+      "label": "年度复盘",
+      "description": "年度成果与经验总结。"
+    },
+    {
+      "id": "data-visualization",
+      "label": "数据可视化",
+      "description": "用图表呈现信息与洞察。"
+    },
+    {
+      "id": "goal-setting",
+      "label": "目标设定",
+      "description": "设定并追踪目标的技巧。"
+    },
+    {
+      "id": "vision-planning",
+      "label": "愿景规划",
+      "description": "策划长期愿景与方向。"
+    },
+    {
+      "id": "action-breakdown",
+      "label": "行动拆解",
+      "description": "将宏大目标拆分为可执行步骤。"
+    },
+    {
+      "id": "diy-hardware",
+      "label": "DIY 硬件",
+      "description": "亲手改造或组装硬件设备的实践技巧。"
+    },
+    {
+      "id": "mvp",
+      "label": "MVP",
+      "description": "最小可用产品的设计、发布与验证。"
+    },
+    {
+      "id": "vr-dev",
+      "label": "VR 开发",
+      "description": "虚拟现实体验的设计与开发要点。"
+    },
+    {
+      "id": "vlog",
+      "label": "Vlog",
+      "description": "视频日志的策划、拍摄与发布。"
+    },
+    {
+      "id": "personal-manifesto",
+      "label": "个人宣言",
+      "description": "表达核心价值与承诺的宣言写作。"
+    },
+    {
+      "id": "themed-supper",
+      "label": "主题晚宴",
+      "description": "围绕特定主题策划的私房晚宴。"
+    },
+    {
+      "id": "habit-tracking",
+      "label": "习惯追踪",
+      "description": "记录并监督日常习惯的方式。"
+    },
+    {
+      "id": "peer-learning",
+      "label": "互助学习",
+      "description": "互相教学与支持的学习模式。"
+    },
+    {
+      "id": "product-validation",
+      "label": "产品验证",
+      "description": "验证产品想法可行性的流程。"
+    },
+    {
+      "id": "core-values",
+      "label": "价值观",
+      "description": "梳理与践行个人或团队价值观。"
+    },
+    {
+      "id": "membership-community",
+      "label": "会员社群",
+      "description": "付费会员社群的设计与运营。"
+    },
+    {
+      "id": "charity-livestream",
+      "label": "公益直播",
+      "description": "通过直播形式筹款与传播公益。"
+    },
+    {
+      "id": "co-learning",
+      "label": "共学",
+      "description": "共同学习、监督与成长的机制。"
+    },
+    {
+      "id": "coliving-plan",
+      "label": "共居计划",
+      "description": "参与或组织共居生活的规划。"
+    },
+    {
+      "id": "content-editing",
+      "label": "内容打磨",
+      "description": "对内容成品做润色和迭代的技巧。"
+    },
+    {
+      "id": "content-operations",
+      "label": "内容运营",
+      "description": "持续交付内容与维护用户关系。"
+    },
+    {
+      "id": "hygiene-management",
+      "label": "卫生管理",
+      "description": "保持空间与食材卫生的要点。"
+    },
+    {
+      "id": "print-production",
+      "label": "印刷流程",
+      "description": "印刷打样到成品的流程管理。"
+    },
+    {
+      "id": "prototype-design",
+      "label": "原型设计",
+      "description": "产品或体验原型的设计方法。"
+    },
+    {
+      "id": "kitchen-lab",
+      "label": "厨房实验",
+      "description": "在家尝试新菜或发酵实验的实践。"
+    },
+    {
+      "id": "distribution-channel",
+      "label": "发行渠道",
+      "description": "数字或实体产品的发行途径。"
+    },
+    {
+      "id": "fermentation",
+      "label": "发酵料理",
+      "description": "家庭发酵食品的制作与维护。"
+    },
+    {
+      "id": "compliance",
+      "label": "合规流程",
+      "description": "项目执行过程中的法规与合规要求。"
+    },
+    {
+      "id": "bullet-journal",
+      "label": "子弹笔记",
+      "description": "子弹笔记系统的记录与复盘。"
+    },
+    {
+      "id": "skill-exchange",
+      "label": "技能交换",
+      "description": "以技能互换为核心的活动。"
+    },
+    {
+      "id": "continuous-delivery",
+      "label": "持续交付",
+      "description": "持续输出内容或服务的节奏管理。"
+    },
+    {
+      "id": "consistent-creation",
+      "label": "持续创作",
+      "description": "长期坚持创作的策略与工具。"
+    },
+    {
+      "id": "photo-book",
+      "label": "摄影画册",
+      "description": "摄影作品集的策划与制作。"
+    },
+    {
+      "id": "digital-nomad",
+      "label": "数字游民",
+      "description": "远程工作与旅行结合的生活方式。"
+    },
+    {
+      "id": "personal-dashboard",
+      "label": "数据仪表盘",
+      "description": "整合个人数据的指标与可视化。"
+    },
+    {
+      "id": "no-code",
+      "label": "无代码开发",
+      "description": "无需编程快速搭建应用的技能。"
+    },
+    {
+      "id": "timebank",
+      "label": "时间银行",
+      "description": "以时间互换服务的社区机制。"
+    },
+    {
+      "id": "display-system",
+      "label": "显示系统",
+      "description": "信息显示设备的硬件与软件配置。"
+    },
+    {
+      "id": "plant-based",
+      "label": "植物饮食",
+      "description": "以植物为主的饮食规划与执行。"
+    },
+    {
+      "id": "user-testing",
+      "label": "用户测试",
+      "description": "收集用户使用反馈并优化体验。"
+    },
+    {
+      "id": "ebook-publish",
+      "label": "电子书出版",
+      "description": "电子书写作、排版与发行。"
+    },
+    {
+      "id": "goal-accountability",
+      "label": "目标监督",
+      "description": "伙伴间相互监督目标推进。"
+    },
+    {
+      "id": "community-support",
+      "label": "社区互助",
+      "description": "社区成员之间的互助与支持。"
+    },
+    {
+      "id": "community-operations",
+      "label": "社群运营",
+      "description": "规划和维护线上线下社群活跃度。"
+    },
+    {
+      "id": "points-system",
+      "label": "积分系统",
+      "description": "积分或时间币等激励机制的设计。"
+    },
+    {
+      "id": "fundraising-plan",
+      "label": "筹款计划",
+      "description": "公益或项目筹款的策略与执行。"
+    },
+    {
+      "id": "online-summit",
+      "label": "线上峰会",
+      "description": "线上峰会/大会的筹办流程。"
+    },
+    {
+      "id": "editorial-design",
+      "label": "编辑设计",
+      "description": "文字与图像内容的编排设计。"
+    },
+    {
+      "id": "accountability-group",
+      "label": "自律小组",
+      "description": "自律互助小组的运维。"
+    },
+    {
+      "id": "self-expression",
+      "label": "自我表达",
+      "description": "通过写作或创作表达自我。"
+    },
+    {
+      "id": "art-challenge",
+      "label": "艺术挑战",
+      "description": "围绕艺术创作的挑战计划。"
+    },
+    {
+      "id": "menu-design",
+      "label": "菜单设计",
+      "description": "根据主题设计菜单与餐序。"
+    },
+    {
+      "id": "nutrition-planning",
+      "label": "营养规划",
+      "description": "饮食结构与营养补充的安排。"
+    },
+    {
+      "id": "audience-engagement",
+      "label": "观众运营",
+      "description": "维护观众关系与互动体验。"
+    },
+    {
+      "id": "video-editing",
+      "label": "视频剪辑",
+      "description": "视频素材剪辑与包装技能。"
+    },
+    {
+      "id": "planning-management",
+      "label": "计划管理",
+      "description": "制定与跟踪计划的技巧。"
+    },
+    {
+      "id": "speaker-management",
+      "label": "讲者管理",
+      "description": "邀请、协调与支持讲者的流程。"
+    },
+    {
+      "id": "quantified-self",
+      "label": "量化自我",
+      "description": "通过数据追踪认识自我的实践。"
+    },
+    {
+      "id": "meal-tracking",
+      "label": "饮食记录",
+      "description": "记录与分析饮食习惯。"
+    }
+  ]
+}

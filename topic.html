@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>人生第一次攻略｜主题详情</title>
+    <meta name="theme-color" content="#6c5ce7" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/print.css" media="print" />
+  </head>
+  <body>
+    <div class="page">
+      <div class="shell">
+        <header class="hero">
+          <a class="chip" href="index.html">← 返回首页</a>
+          <h1 id="topicHeading">加载中…</h1>
+          <p class="subtitle" id="topicSubtitle">正在载入详细内容，请稍候。</p>
+        </header>
+
+        <div class="content">
+          <article class="detail" id="topicDetail" aria-live="polite"></article>
+        </div>
+      </div>
+    </div>
+
+    <script src="data/topics.js"></script>
+    <script>
+      (function () {
+        const topics = Array.isArray(window.ftflTopics) ? window.ftflTopics : [];
+        const topicDetail = document.getElementById('topicDetail');
+        const topicHeading = document.getElementById('topicHeading');
+        const topicSubtitle = document.getElementById('topicSubtitle');
+
+        function getRequestedId() {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get('id')) return params.get('id');
+          if (window.location.hash) {
+            try {
+              return decodeURIComponent(window.location.hash.slice(1));
+            } catch (error) {
+              return '';
+            }
+          }
+          return '';
+        }
+
+        if (!topics.length) {
+          topicHeading.textContent = '暂无主题';
+          topicSubtitle.textContent = '请稍后刷新页面或返回首页。';
+          topicDetail.innerHTML =
+            '<p>暂时没有可加载的内容，<a href="index.html">返回首页</a> 继续浏览其它主题。</p>';
+          return;
+        }
+
+        const requestedId = getRequestedId();
+        const topic =
+          topics.find((item) => item.id === requestedId) ??
+          (requestedId ? null : topics[0]);
+
+        if (!topic) {
+          topicHeading.textContent = '未找到该主题';
+          topicSubtitle.textContent = '可能尚未上线或链接有误。';
+          topicDetail.innerHTML = `
+            <div class="callout" data-variant="warning">
+              你访问的主题暂未收录，返回 <a href="index.html">首页</a> 查看最新发布的内容。
+            </div>
+          `;
+          return;
+        }
+
+        const setDocumentMeta = (currentTopic) => {
+          document.title = `人生第一次攻略｜${currentTopic.title}`;
+          topicHeading.textContent = currentTopic.title;
+          topicSubtitle.textContent = currentTopic.intro || '掌握这次“第一次”所需的关键步骤。';
+        };
+
+        function renderFacts(stats) {
+          if (!stats) return '';
+          const entries = [
+            { label: '耗时', value: stats.duration },
+            { label: '费用', value: stats.cost },
+            { label: '难度', value: stats.difficulty },
+            { label: '安全提示', value: stats.safety }
+          ].filter((item) => item.value);
+          if (!entries.length) return '';
+          return `
+            <section class="facts" aria-label="关键信息">
+              ${entries
+                .map(
+                  (entry) => `
+                    <div class="fact">
+                      <span>${entry.label}</span>
+                      <strong>${entry.value}</strong>
+                    </div>
+                  `
+                )
+                .join('')}
+            </section>
+          `;
+        }
+
+        function renderList(items, ordered = false) {
+          if (!Array.isArray(items) || !items.length) return '';
+          const tag = ordered ? 'ol' : 'ul';
+          const listItems = items
+            .map((item) => `<li>${typeof item === 'string' ? item : String(item)}</li>`)
+            .join('');
+          return `<${tag} class="list">${listItems}</${tag}>`;
+        }
+
+        function renderSteps(steps) {
+          if (!Array.isArray(steps) || !steps.length) return '';
+          const listItems = steps
+            .map((step) => {
+              const title = step.title ? `<strong>${step.title}</strong> — ` : '';
+              return `<li>${title}${step.detail || ''}</li>`;
+            })
+            .join('');
+          return `<ol class="list">${listItems}</ol>`;
+        }
+
+        function renderCallout(items, variant) {
+          if (!Array.isArray(items) || !items.length) return '';
+          return `
+            <div class="callout" data-variant="${variant}">
+              ${items.map((item) => `<div>${item}</div>`).join('')}
+            </div>
+          `;
+        }
+
+        function renderExtras(extras) {
+          if (!Array.isArray(extras) || !extras.length) return '';
+          const cards = extras
+            .map((extra) => {
+              const body =
+                Array.isArray(extra.body) && extra.body.length
+                  ? `<ul class="list">${extra.body.map((line) => `<li>${line}</li>`).join('')}</ul>`
+                  : `<p>${extra.body || ''}</p>`;
+              return `
+                <div class="extra-card">
+                  <h4>${extra.title || '补充提示'}</h4>
+                  ${body}
+                </div>
+              `;
+            })
+            .join('');
+          return `<div class="extras" aria-label="补充工具">${cards}</div>`;
+        }
+
+        function renderResources(resources) {
+          if (!Array.isArray(resources) || !resources.length) return '';
+          const list = resources
+            .map((res) => {
+              const label = res.label || res.url || '相关资源';
+              const note = res.note ? `<span>${res.note}</span>` : '';
+              if (res.url) {
+                return `<a class="resource-link" href="${res.url}" target="_blank" rel="noreferrer noopener">${label}${note}</a>`;
+              }
+              return `<span class="resource-link">${label}${note}</span>`;
+            })
+            .join('');
+          return `<div class="resources" aria-label="官方资源">${list}</div>`;
+        }
+
+        const prepBlock = renderList(topic.prep);
+        const stepsBlock = renderSteps(topic.steps);
+        const dosBlock = renderList(topic.dos);
+        const dontsBlock = renderList(topic.donts);
+        const pitfallsBlock = renderCallout(topic.pitfalls, 'warning');
+        const tipsBlock = renderCallout(topic.tips, 'success');
+        const extrasBlock = renderExtras(topic.extras);
+        const resourcesBlock = renderResources(topic.resources);
+
+        setDocumentMeta(topic);
+        topicDetail.innerHTML = `
+          <header>
+            <span class="category">分类：${topic.category || '未分类'}</span>
+            ${topic.tags && topic.tags.length ? `<div class="tags">${topic.tags.map((tag) => `<span class="tag">${tag}</span>`).join('')}</div>` : ''}
+            ${topic.intro ? `<p class="intro">${topic.intro}</p>` : ''}
+          </header>
+          ${renderFacts(topic.stats)}
+          ${
+            prepBlock
+              ? `<section class="block" aria-label="准备清单">
+                  <h3>先准备这些</h3>
+                  ${prepBlock}
+                </section>`
+              : ''
+          }
+          ${
+            stepsBlock
+              ? `<section class="block" aria-label="操作步骤">
+                  <h3>这样一步步完成</h3>
+                  ${stepsBlock}
+                </section>`
+              : ''
+          }
+          ${
+            dosBlock || dontsBlock
+              ? `<section class="block" aria-label="礼仪与注意">
+                  <h3>怎么做 / 避免什么</h3>
+                  ${dosBlock ? `<div><strong>建议：</strong>${dosBlock}</div>` : ''}
+                  ${dontsBlock ? `<div><strong>避免：</strong>${dontsBlock}</div>` : ''}
+                </section>`
+              : ''
+          }
+          ${pitfallsBlock ? `<section class="block" aria-label="常见坑">${pitfallsBlock}</section>` : ''}
+          ${tipsBlock ? `<section class="block" aria-label="小技巧">${tipsBlock}</section>` : ''}
+          ${extrasBlock}
+          ${
+            resourcesBlock
+              ? `<section class="block" aria-label="官方资源">
+                  <h3>官方与求助渠道</h3>
+                  ${resourcesBlock}
+                </section>`
+              : ''
+          }
+          <div class="footer">
+            <span>完成后记得给自己打个小勾，下一次就更从容。</span>
+            <span class="mono">更新：${topic.updatedAt || '待补充'}</span>
+          </div>
+        `;
+      })();
+    </script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch((error) => {
+            console.error('[ftfl] service worker registration failed:', error);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

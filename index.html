@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>人生第一次指南｜入门攻略集</title>
+    <meta name="theme-color" content="#6c5ce7" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/print.css" media="print" />
+  </head>
+  <body>
+    <div class="page">
+      <div class="shell">
+        <header class="hero">
+          <h1>人生第一次攻略站</h1>
+          <p class="subtitle">第一次办事、出行、社交都不慌。挑一个主题，一页看懂、五分钟搞定。</p>
+          <nav class="hero-nav" id="heroCategoryNav" role="radiogroup" aria-label="快速分类"></nav>
+        </header>
+
+        <div class="content">
+          <section class="topics" aria-labelledby="topics-heading">
+            <h2 id="topics-heading">选择一个“第一次”</h2>
+            <div class="toolbar" role="search">
+              <div class="filters hero-filters" id="categoryFilters" role="radiogroup" aria-label="快速分类"></div>
+              <label class="search-box" for="topicSearch">
+                <span class="search-icon" aria-hidden="true">🔍</span>
+                <input
+                  id="topicSearch"
+                  type="search"
+                  placeholder="搜索关键词，如“租房”“社交”"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="搜索人生第一次主题"
+                />
+              </label>
+            </div>
+            <section class="recommendations" id="recommendations" hidden aria-label="精选推荐">
+              <div class="recommend-header">
+                <h3>推荐先看</h3>
+                <span>从这里开始更稳妥</span>
+              </div>
+              <div class="recommend-grid" id="recommendationList"></div>
+            </section>
+            <section class="category-sections" id="categorySections" aria-label="分类精选"></section>
+            <p class="result-summary" id="resultSummary"></p>
+            <div class="topic-grid" id="topicGrid" role="list" hidden></div>
+            <p class="empty" id="emptyState" hidden>还没有匹配的主题，换个关键词或分类再试试。</p>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+    <script src="data/topics.js?v=20251101-03"></script>
+    <script>
+      (function () {
+        const topics = Array.isArray(window.ftflTopics) ? window.ftflTopics : [];
+        const topicGrid = document.getElementById('topicGrid');
+        const categorySections = document.getElementById('categorySections');
+        const searchInput = document.getElementById('topicSearch');
+        const heroCategoryNav = document.getElementById('heroCategoryNav');
+        const secondaryFilters = document.getElementById('categoryFilters');
+        const recommendations = document.getElementById('recommendations');
+        const recommendationList = document.getElementById('recommendationList');
+        const resultSummary = document.getElementById('resultSummary');
+        const emptyState = document.getElementById('emptyState');
+
+        if (!topics.length) {
+          console.error('[ftfl] data/topics.js 未成功加载，页面只会显示空状态。请确认脚本路径或尝试强制刷新缓存。');
+          if (emptyState) {
+            emptyState.hidden = false;
+            emptyState.textContent = '暂时还没有内容，稍后会补充首批“第一次”攻略，敬请期待。';
+          }
+          return;
+        }
+
+        const RECOMMENDATION_COUNT = Math.min(32, topics.length);
+        const CATEGORY_SAMPLE_SIZE = 4;
+        const categorySampleCache = new Map();
+        let activeCategory = 'all';
+        let searchTerm = '';
+
+        function sample(list, desired) {
+          if (!Array.isArray(list) || !list.length) return [];
+          const pool = list.slice();
+          for (let i = pool.length - 1; i > 0; i -= 1) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+          }
+          return pool.slice(0, Math.min(desired, pool.length));
+        }
+
+        const recommendationSeed = sample(topics, RECOMMENDATION_COUNT);
+
+        function createCard(topic, options = {}) {
+          const variant = options.variant ? ` topic-card--${options.variant}` : '';
+          const link = document.createElement('a');
+          link.className = `topic-card${variant}`;
+          link.href = `topic.html?id=${encodeURIComponent(topic.id)}`;
+          link.setAttribute('role', 'listitem');
+          link.dataset.topicId = topic.id;
+          link.innerHTML = `
+            <small>${topic.category || '未分类'}</small>
+            <h3>${topic.title}</h3>
+            <div class="tags">
+              ${topic.stats?.duration ? `<span class="tag">耗时 ${topic.stats.duration}</span>` : ''}
+              ${topic.stats?.difficulty ? `<span class="tag">${topic.stats.difficulty}</span>` : ''}
+            </div>
+          `;
+          return link;
+        }
+
+        function getCategoryOptions() {
+          const seen = new Set();
+          const options = [{ value: 'all', label: '全部' }];
+          topics.forEach((topic) => {
+            const label = topic.category || '未分类';
+            if (!seen.has(label)) {
+              seen.add(label);
+              options.push({ value: label, label });
+            }
+          });
+          return options;
+        }
+
+        const categoryOptions = getCategoryOptions();
+
+        function renderCategoryButtons(container, variant) {
+          if (!container) return;
+          container.innerHTML = '';
+          categoryOptions.forEach((option) => {
+            const isActive = option.value === activeCategory;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.dataset.value = option.value;
+            button.setAttribute('role', 'radio');
+            button.setAttribute('aria-checked', String(isActive));
+            button.tabIndex = isActive ? 0 : -1;
+            button.className =
+              variant === 'hero'
+                ? `hero-chip${isActive ? ' is-active' : ''}`
+                : `filter${isActive ? ' is-active' : ''}`;
+            button.textContent = option.label;
+            button.addEventListener('click', () => {
+              updateActiveCategory(option.value);
+            });
+            container.appendChild(button);
+          });
+        }
+
+        function renderCategoryControls() {
+          renderCategoryButtons(heroCategoryNav, 'hero');
+          renderCategoryButtons(secondaryFilters, 'toolbar');
+        }
+
+        function renderRecommendations() {
+          if (!recommendations || !recommendationList) return;
+          const shouldShow = recommendationSeed.length && !searchTerm && activeCategory === 'all';
+          recommendations.hidden = !shouldShow;
+          if (!shouldShow) {
+            recommendationList.innerHTML = '';
+            return;
+          }
+          recommendationList.innerHTML = '';
+          recommendationSeed.forEach((topic) => {
+            recommendationList.appendChild(createCard(topic, { variant: 'recommend' }));
+          });
+        }
+
+        function renderCategorySections() {
+          if (!categorySections) return;
+          categorySections.innerHTML = '';
+          categoryOptions
+            .filter((option) => option.value !== 'all')
+            .forEach((option) => {
+              const pool = topics.filter((topic) => topic.category === option.value);
+              if (!pool.length) return;
+              let sampleIds = categorySampleCache.get(option.value);
+              if (!sampleIds || !sampleIds.length) {
+                sampleIds = sample(pool, CATEGORY_SAMPLE_SIZE).map((item) => item.id);
+                categorySampleCache.set(option.value, sampleIds);
+              }
+              const sampledTopics = sampleIds
+                .map((id) => pool.find((topic) => topic.id === id))
+                .filter(Boolean);
+              if (!sampledTopics.length) return;
+
+              const section = document.createElement('section');
+              section.className = 'category-section';
+              const header = document.createElement('div');
+              header.className = 'category-section__header';
+              header.innerHTML = `
+                <h3>${option.label}</h3>
+                <button type="button" class="category-section__action" data-category="${option.value}">查看更多</button>
+              `;
+              section.appendChild(header);
+
+              const grid = document.createElement('div');
+              grid.className = 'category-section__grid';
+              sampledTopics.forEach((topic) => {
+                grid.appendChild(createCard(topic));
+              });
+              section.appendChild(grid);
+              categorySections.appendChild(section);
+            });
+
+          categorySections.querySelectorAll('.category-section__action').forEach((button) => {
+            button.addEventListener('click', () => {
+              updateActiveCategory(button.dataset.category);
+            });
+          });
+        }
+
+        function renderTopics() {
+          const matches = topics.filter((topic) => {
+            const matchCategory = activeCategory === 'all' || topic.category === activeCategory;
+            const haystack = [topic.title, topic.intro, topic.category]
+              .concat(topic.keywords || [])
+              .join(' ')
+              .toLowerCase();
+            const terms = searchTerm ? searchTerm.split(/\s+/).filter(Boolean) : [];
+            const matchSearch = !terms.length || terms.every((term) => haystack.includes(term));
+            return matchCategory && matchSearch;
+          });
+
+          const isDefaultView = !searchTerm && activeCategory === 'all';
+
+          if (categorySections) {
+            categorySections.hidden = !isDefaultView;
+            if (isDefaultView) {
+              renderCategorySections();
+            } else {
+              categorySections.innerHTML = '';
+            }
+          }
+
+          if (!topicGrid) return;
+
+          topicGrid.hidden = isDefaultView;
+          if (isDefaultView) {
+            topicGrid.innerHTML = '';
+            if (resultSummary) resultSummary.textContent = '';
+            if (emptyState) emptyState.hidden = true;
+            return;
+          }
+
+          topicGrid.innerHTML = '';
+          matches.forEach((topic) => {
+            topicGrid.appendChild(createCard(topic));
+          });
+
+          if (resultSummary) {
+            const keyword = searchInput ? searchInput.value.trim() : '';
+            const extras = [];
+            if (activeCategory !== 'all') {
+              extras.push(`分类：${activeCategory}`);
+            }
+            if (keyword) {
+              extras.push(`关键字：“${keyword}”`);
+            }
+            const baseText = matches.length ? `匹配到 ${matches.length} 个主题` : '没有匹配的主题';
+            resultSummary.textContent = extras.length ? `${baseText}（${extras.join('，')}）` : baseText;
+          }
+
+          if (emptyState) {
+            emptyState.hidden = matches.length > 0;
+          }
+        }
+
+        function updateActiveCategory(value) {
+          if (activeCategory === value) return;
+          activeCategory = value;
+          if (!searchTerm) {
+            if (value === 'all') {
+              categorySampleCache.clear();
+            } else {
+              categorySampleCache.delete(value);
+            }
+          }
+          renderCategoryControls();
+          renderTopics();
+          renderRecommendations();
+        }
+
+        if (searchInput) {
+          searchInput.addEventListener('input', (event) => {
+            searchTerm = event.target.value.trim().toLowerCase();
+            if (!searchTerm) {
+              categorySampleCache.clear();
+            }
+            renderTopics();
+            renderRecommendations();
+          });
+        }
+
+        renderCategoryControls();
+        renderRecommendations();
+        renderTopics();
+      })();
+    </script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch((error) => {
+            console.error('[ftfl] service worker registration failed:', error);
+          });
+        });
+      }
+    </script>
+
+  </body>
+</html>
